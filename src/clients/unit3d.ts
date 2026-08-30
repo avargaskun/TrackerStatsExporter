@@ -20,7 +20,7 @@ export class Unit3DClient implements TrackerClient {
     async getUserStats(): Promise<UserStats> {
         const { url, apiKey } = this.config;
         const baseUrl = url.replace(/\/$/, '');
-        const apiUrl = `${baseUrl}/api/user?api_token=${apiKey}`;
+        const apiUrl = `${baseUrl}/api/user`;
 
         this.logger.debug(`Fetching stats from ${apiUrl}`);
 
@@ -29,7 +29,8 @@ export class Unit3DClient implements TrackerClient {
 
             const response = await fetch(apiUrl, {
                 headers: {
-                    'Accept': 'application/json'
+                    'Accept': 'application/json',
+                    'Authorization': `Bearer ${apiKey}`
                 },
                 dispatcher
             });

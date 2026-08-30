@@ -42,9 +42,9 @@ describe('Unit3DClient', () => {
         await client.getUserStats();
 
         expect(fetch).toHaveBeenCalledWith(
-            'https://test.tracker/api/user?api_token=abc',
+            'https://test.tracker/api/user',
             expect.objectContaining({
-                headers: { 'Accept': 'application/json' }
+                headers: { 'Accept': 'application/json', 'Authorization': 'Bearer abc' }
             })
         );
     });
